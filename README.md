@@ -34,3 +34,13 @@ cat /tmp/kitchen-perfumery-out/entry.txt
 `main.ts` self-checks that the text is non-blank and 1–1000 characters,
 writes it to `$OUTPUT_DIR/entry.txt` (default `/output`), and prints the
 text plus its character count.
+
+Beyond the length check, `main.ts` also verifies the recipe's content
+before writing it: all eight notes of the profile (coffee, vanilla,
+jasmine, orange blossom, pear, pink pepper, patchouli, and cedar) must be
+named in the text, and the gram amounts are parsed back out of the
+"Grams: … Total 30.00g." line and asserted to sum to exactly 30.00 g —
+matching both the stated total and the intended batch size. Parsing the
+amounts from the recipe text itself (rather than checking a separate
+constant) means any future edit that drops a note or breaks the arithmetic
+fails loudly at run time instead of shipping an inconsistent recipe.
